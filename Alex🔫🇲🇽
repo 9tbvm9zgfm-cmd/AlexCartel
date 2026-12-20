@@ -1,0 +1,100 @@
+import random                                      # 1
+                                                   # 2
+def vybrat_slovo():                                # 3
+    """Выбирает случайное слово."""                # 4
+    slova = ["кот", "дом", "лес", "мир", "сон",     # 5
+             "нос", "рот", "год", "лук", "сад",     # 6
+             "мяч", "ключ", "мост", "стол", "окно", # 7
+             "река", "зима", "лето", "книга", "школа"]# 8
+    return random.choice(slova)                    # 9
+                                                   # 10
+def pokazat_slovo(sekret, otkrytye):               # 11
+    """Показывает слово с прочерками."""           # 12
+    pokaz = ""                                     # 13
+    for bukva in sekret:                           # 14
+        if bukva in otkrytye:                      # 15
+            pokaz += bukva + " "                   # 16
+        else:                                      # 17
+            pokaz += "_ "                          # 18
+    return pokaz.strip()                           # 19
+                                                   # 20
+def risunok(oshibki):                              # 21
+    """Рисует виселицу по числу ошибок."""         # 22
+    etapy = [                                      # 23
+        "  +---+",                                 # 24
+        "  |   |",                                 # 25
+        "  |   O",                                 # 26
+        "  |  /|\\",                               # 27
+        "  |  / \\",                               # 28
+        "  |",                                     # 29
+        "=====",                                   # 30
+    ]                                              # 31
+    for i in range(oshibki + 1):                   # 32
+        if i < len(etapy):                         # 33
+            print(etapy[i])                        # 34
+                                                   # 35
+def podskazka(sekret, otkrytye):                   # 36
+    """Открывает одну случайную букву."""          # 37
+    zakrytye = [b for b in sekret if b not in otkrytye]  # 38
+    if zakrytye:                                   # 39
+        bukva = random.choice(zakrytye)            # 40
+        otkrytye.add(bukva)                        # 41
+        print(f"Подсказка: буква '{bukva}' есть!")  # 42
+                                                   # 43
+def igra_viselica():                               # 44
+    sekret = vybrat_slovo()                        # 45
+    otkrytye = set()                               # 46
+    popytki = 6                                    # 47
+    ispolzovannye = set()                          # 48
+                                                   # 49
+    print("=" * 45)                                # 50
+    print("        УГАДАЙ СЛОВО")                  # 51
+    print("=" * 45)                                # 52
+    print(f"Слово из {len(sekret)} букв. Ошибок: {popytki}")  # 53
+    print("Называй по одной букве.\n")             # 54
+                                                   # 55
+    while popytki > 0:                             # 56
+        print(pokazat_slovo(sekret, otkrytye))     # 57
+        print(f"Осталось ошибок: {popytki}\n")     # 58
+        risunok(6 - popytki)                       # 59
+                                                   # 60
+        bukva = input("Твоя буква: ").strip().lower()  # 61
+                                                   # 62
+        if len(bukva) != 1 or not bukva.isalpha(): # 63
+            print("Введи одну букву!\n")           # 64
+            continue                               # 65
+                                                   # 66
+        if bukva in ispolzovannye:                 # 67
+            print("Эту букву уже называл!\n")      # 68
+            continue                               # 69
+                                                   # 70
+        ispolzovannye.add(bukva)                   # 71
+                                                   # 72
+        if bukva in sekret:                        # 73
+            otkrytye.add(bukva)                    # 74
+            print("✅ Есть такая буква!\n")         # 75
+        else:                                      # 76
+            popytki -= 1                           # 77
+            print("❌ Нет такой буквы.\n")          # 78
+                                                   # 79
+        if popytki == 3 and len(otkrytye) == 0:    # 80
+            podskazka(sekret, otkrytye)            # 81
+                                                   # 82
+        if all(b in otkrytye for b in sekret):     # 83
+            print(pokazat_slovo(sekret, otkrytye)) # 84
+            print(f"\n🎉 Победа! Слово: {sekret}")  # 85
+            return                                 # 86
+                                                   # 87
+    print(f"\n😢 Попытки кончились. Слово: {sekret}")  # 88
+                                                   # 89
+def main():                                        # 90
+    while True:                                    # 91
+        igra_viselica()                            # 92
+        otvet = input("\nЕщё? (да/нет): ").strip().lower()  # 93
+        if otvet != "да":                          # 94
+            print("Пока! 👋")                      # 95
+            break                                  # 96
+                                                   # 97
+if __name__ == "__main__":                         # 98
+    main()                                         # 99
+                                                   # 100
